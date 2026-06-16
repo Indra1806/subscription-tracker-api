@@ -1,7 +1,7 @@
 ![banner-image](image.png)
 
 <div align = center>
- <h1> SUBS-TRACKER: Subscription Management & Reminder System </h1>
+ <h1> SUBS-TRACKER <br> Subscription Management & Reminder System </h1>
  </div>
 
 ## Table of Contents
@@ -70,8 +70,8 @@ Follow these steps to get the project up and running on your local machine:
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/Indra1806/SUBS-TRACKER.git
-    cd SUBS-TRACKER
+    git clone https://github.com/Indra1806/subscription-tracker-api.git
+    cd subscription-tracker-api
     ```
 
 2.  **Install dependencies:**
@@ -149,28 +149,9 @@ SUBS-TRACKER/
 
 ## 9. Workflow Design: Subscription Reminder
 
-The core of the reminder system is orchestrated by the `reminder.workflow.js` file, powered by Upstash Workflow.
+<img width="1024" height="1536" alt="workflow-design" src="https://github.com/user-attachments/assets/973ecdfe-70d0-41c7-ac91-c8002f90947f" />
 
-```mermaid
-graph TD
-    A[API Endpoint Trigger: /api/workflow/send-reminders] --> B{Receive subscriptionId};
-    B --> C[Fetch Subscription Details from MongoDB];
-    C --> D{Is Subscription Active and Exists?};
-    D -- No --> E[Log & Exit];
-    D -- Yes --> F{Is Renewal Date in the Future?};
-    F -- No --> E;
-    F -- Yes --> G[Iterate through REMINDERS (7, 5, 2, 1 days before)];
-    G --> H{Calculate Reminder Date};
-    H --> I{Is Reminder Date in Future?};
-    I -- Yes --> J[Upstash: context.sleepUntil(Reminder Date)];
-    J --> K{Is Current Date still before Renewal Date?};
-    I -- No --> K;
-    K -- Yes --> L[Upstash: context.run(triggerReminder)];
-    L --> M[Log Reminder Sent (Email/SMS Placeholder)];
-    K -- No --> G;
-    M --> G;
-    G --> N[Workflow Complete];
-```
+
 
 **Explanation:**
 1.  An external system (e.g., a cron job, an admin panel, or another service) triggers the workflow by calling the `/api/workflow/send-reminders` endpoint with a `subscriptionId`.
